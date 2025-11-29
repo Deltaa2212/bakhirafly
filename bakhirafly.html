@@ -1,0 +1,585 @@
+import React, { useState } from 'react';
+import { Search, Plane, MapPin, Calendar, Users, Star, ChevronRight, Phone, Mail, MapPinIcon, Facebook, Twitter, Instagram, Linkedin } from 'lucide-react';
+import { motion } from 'framer-motion';
+
+const App = () => {
+  const [searchType, setSearchType] = useState('roundTrip');
+  const [departure, setDeparture] = useState('');
+  const [destination, setDestination] = useState('');
+  const [departureDate, setDepartureDate] = useState('');
+  const [returnDate, setReturnDate] = useState('');
+  const [passengers, setPassengers] = useState(1);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // In a real app, this would trigger a search
+    alert(`Searching flights from ${departure} to ${destination}`);
+  };
+
+  // Mock data for featured destinations
+  const destinations = [
+    { name: 'Casablanca', country: 'Morocco', image: 'https://placehold.co/400x250/1e3a8a/white?text=Casablanca', price: '1,299', rating: 4.8 },
+    { name: 'Paris', country: 'France', image: 'https://placehold.co/400x250/dc2626/white?text=Paris', price: '2,499', rating: 4.9 },
+    { name: 'Dubai', country: 'UAE', image: 'https://placehold.co/400x250/059669/white?text=Dubai', price: '3,799', rating: 4.7 },
+    { name: 'Istanbul', country: 'Turkey', image: 'https://placehold.co/400x250/7c3aed/white?text=Istanbul', price: '1,899', rating: 4.6 },
+  ];
+
+  // Mock testimonials
+  const testimonials = [
+    { name: 'Ahmed Benali', text: 'Service excellent! Réservation facile et vols ponctuels.', rating: 5 },
+    { name: 'Fatima Zahra', text: 'Les prix sont très compétitifs et le personnel très professionnel.', rating: 5 },
+    { name: 'Karim El Mansouri', text: 'Meilleure agence de voyages au Maroc. Je recommande vivement!', rating: 5 },
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-sky-50 to-blue-100">
+      {/* Header */}
+      <header className="bg-white shadow-lg sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <div className="flex items-center space-x-3">
+              <div className="bg-blue-600 w-10 h-10 rounded-full flex items-center justify-center">
+                <Plane className="h-6 w-6 text-white" />
+              </div>
+              <div>
+                <h1 className="text-2xl font-bold text-gray-900">BakhiraFly</h1>
+                <p className="text-xs text-blue-600 font-medium">Agence de Voyages</p>
+              </div>
+            </div>
+            
+            <nav className="hidden md:flex space-x-8">
+              <a href="#home" className="text-gray-700 hover:text-blue-600 font-medium transition-colors">Accueil</a>
+              <a href="#destinations" className="text-gray-700 hover:text-blue-600 font-medium transition-colors">Destinations</a>
+              <a href="#services" className="text-gray-700 hover:text-blue-600 font-medium transition-colors">Services</a>
+              <a href="#testimonials" className="text-gray-700 hover:text-blue-600 font-medium transition-colors">Avis</a>
+              <a href="#contact" className="text-gray-700 hover:text-blue-600 font-medium transition-colors">Contact</a>
+            </nav>
+
+            <button className="bg-blue-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors flex items-center">
+              Espace Client
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section id="home" className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-blue-900/70 to-blue-700/70 z-10"></div>
+        <div 
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ 
+            backgroundImage: 'url(https://placehold.co/1920x1080/1e40af/white?text=Sky+with+Airplanes)',
+            backgroundSize: 'cover'
+          }}
+        ></div>
+        
+        <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32">
+          <div className="text-center max-w-3xl mx-auto">
+            <motion.h1 
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              className="text-4xl md:text-6xl font-bold text-white mb-6"
+            >
+              Volez vers vos rêves avec <span className="text-blue-300">BakhiraFly</span>
+            </motion.h1>
+            <motion.p 
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="text-xl text-blue-100 mb-8"
+            >
+              Votre agence de voyages de confiance au Maroc - Des destinations exceptionnelles, des prix imbattables
+            </motion.p>
+            
+            <motion.div 
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="bg-white/95 backdrop-blur-sm rounded-2xl shadow-xl p-6"
+            >
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="flex flex-wrap gap-4 justify-center">
+                  <div className="flex bg-gray-100 rounded-lg p-1">
+                    <button
+                      type="button"
+                      onClick={() => setSearchType('roundTrip')}
+                      className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                        searchType === 'roundTrip'
+                          ? 'bg-blue-600 text-white'
+                          : 'text-gray-600 hover:text-blue-600'
+                      }`}
+                    >
+                      Aller-Retour
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSearchType('oneWay')}
+                      className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                        searchType === 'oneWay'
+                          ? 'bg-blue-600 text-white'
+                          : 'text-gray-600 hover:text-blue-600'
+                      }`}
+                    >
+                      Aller Simple
+                    </button>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                  <div className="relative">
+                    <MapPin className="absolute left-3 top-3 h-5 w-5 text-gray-400" />
+                    <input
+                      type="text"
+                      value={departure}
+                      onChange={(e) => setDeparture(e.target.value)}
+                      placeholder="Départ"
+                      className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      required
+                    />
+                  </div>
+                  
+                  <div className="relative">
+                    <Plane className="absolute left-3 top-3 h-5 w-5 text-gray-400 rotate-90" />
+                    <input
+                      type="text"
+                      value={destination}
+                      onChange={(e) => setDestination(e.target.value)}
+                      placeholder="Destination"
+                      className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      required
+                    />
+                  </div>
+                  
+                  <div className="relative">
+                    <Calendar className="absolute left-3 top-3 h-5 w-5 text-gray-400" />
+                    <input
+                      type="date"
+                      value={departureDate}
+                      onChange={(e) => setDepartureDate(e.target.value)}
+                      className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      required
+                    />
+                  </div>
+                  
+                  {searchType === 'roundTrip' && (
+                    <div className="relative">
+                      <Calendar className="absolute left-3 top-3 h-5 w-5 text-gray-400" />
+                      <input
+                        type="date"
+                        value={returnDate}
+                        onChange={(e) => setReturnDate(e.target.value)}
+                        className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      />
+                    </div>
+                  )}
+                  
+                  <div className="relative">
+                    <Users className="absolute left-3 top-3 h-5 w-5 text-gray-400" />
+                    <select
+                      value={passengers}
+                      onChange={(e) => setPassengers(e.target.value)}
+                      className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent appearance-none"
+                    >
+                      {[1, 2, 3, 4, 5, 6].map(num => (
+                        <option key={num} value={num}>{num} passager{num > 1 ? 's' : ''}</option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+                
+                <button
+                  type="submit"
+                  className="w-full bg-blue-600 text-white py-4 px-8 rounded-lg font-bold text-lg hover:bg-blue-700 transition-colors flex items-center justify-center"
+                >
+                  <Search className="mr-2 h-5 w-5" />
+                  Rechercher des vols
+                </button>
+              </form>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Destinations */}
+      <section id="destinations" className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Destinations Populaires</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Découvrez nos destinations les plus prisées avec des prix exceptionnels et des services premium
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {destinations.map((dest, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="bg-white rounded-xl shadow-lg overflow-hidden group hover:shadow-xl transition-shadow"
+              >
+                <div className="relative h-48 overflow-hidden">
+                  <img
+                    src={dest.image}
+                    alt={dest.name}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  />
+                  <div className="absolute top-4 right-4 bg-blue-600 text-white px-3 py-1 rounded-full font-bold">
+                    À partir de {dest.price} DH
+                  </div>
+                </div>
+                <div className="p-6">
+                  <div className="flex items-center justify-between mb-2">
+                    <h3 className="text-xl font-bold text-gray-900">{dest.name}</h3>
+                    <div className="flex items-center">
+                      <Star className="h-4 w-4 text-yellow-400 fill-current" />
+                      <span className="text-sm text-gray-600 ml-1">{dest.rating}</span>
+                    </div>
+                  </div>
+                  <p className="text-gray-600 mb-4">{dest.country}</p>
+                  <button className="flex items-center text-blue-600 font-medium group/btn">
+                    Réserver maintenant
+                    <ChevronRight className="ml-1 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
+                  </button>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section id="services" className="py-20 bg-gradient-to-r from-blue-50 to-indigo-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Nos Services Premium</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Une expérience de voyage exceptionnelle avec des services personnalisés pour chaque client
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="bg-white p-8 rounded-xl shadow-lg"
+            >
+              <div className="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mb-6">
+                <Plane className="h-8 w-8 text-blue-600" />
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">Vols Internationaux</h3>
+              <p className="text-gray-600 mb-6">
+                Accédez à plus de 200 destinations dans le monde entier avec nos partenaires aériens premium.
+              </p>
+              <ul className="space-y-2 text-gray-700">
+                <li className="flex items-center">
+                  <div className="w-2 h-2 bg-blue-600 rounded-full mr-3"></div>
+                  Tarifs compétitifs
+                </li>
+                <li className="flex items-center">
+                  <div className="w-2 h-2 bg-blue-600 rounded-full mr-3"></div>
+                  Choix de compagnies aériennes
+                </li>
+                <li className="flex items-center">
+                  <div className="w-2 h-2 bg-blue-600 rounded-full mr-3"></div>
+                  Assistance 24/7
+                </li>
+              </ul>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="bg-white p-8 rounded-xl shadow-lg"
+            >
+              <div className="w-16 h-16 bg-green-100 rounded-lg flex items-center justify-center mb-6">
+                <MapPinIcon className="h-8 w-8 text-green-600" />
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">Circuits Organisés</h3>
+              <p className="text-gray-600 mb-6">
+                Des circuits sur mesure pour découvrir les plus belles destinations avec des guides expérimentés.
+              </p>
+              <ul className="space-y-2 text-gray-700">
+                <li className="flex items-center">
+                  <div className="w-2 h-2 bg-green-600 rounded-full mr-3"></div>
+                  Groupes privés
+                </li>
+                <li className="flex items-center">
+                  <div className="w-2 h-2 bg-green-600 rounded-full mr-3"></div>
+                  Hôtels 4-5 étoiles
+                </li>
+                <li className="flex items-center">
+                  <div className="w-2 h-2 bg-green-600 rounded-full mr-3"></div>
+                  Transport VIP
+                </li>
+              </ul>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="bg-white p-8 rounded-xl shadow-lg"
+            >
+              <div className="w-16 h-16 bg-purple-100 rounded-lg flex items-center justify-center mb-6">
+                <Users className="h-8 w-8 text-purple-600" />
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">Services VIP</h3>
+              <p className="text-gray-600 mb-6">
+                Un traitement exclusif pour les voyageurs exigeants avec des services sur mesure.
+              </p>
+              <ul className="space-y-2 text-gray-700">
+                <li className="flex items-center">
+                  <div className="w-2 h-2 bg-purple-600 rounded-full mr-3"></div>
+                  Accueil à l'aéroport
+                </li>
+                <li className="flex items-center">
+                  <div className="w-2 h-2 bg-purple-600 rounded-full mr-3"></div>
+                  Fast-track sécurité
+                </li>
+                <li className="flex items-center">
+                  <div className="w-2 h-2 bg-purple-600 rounded-full mr-3"></div>
+                  Conciergerie 24h/24
+                </li>
+              </ul>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section id="testimonials" className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Ce que disent nos clients</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Des milliers de voyageurs satisfaits font confiance à BakhiraFly pour leurs aventures
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {testimonials.map((testimonial, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="bg-gray-50 p-8 rounded-xl"
+              >
+                <div className="flex items-center mb-4">
+                  {[...Array(testimonial.rating)].map((_, i) => (
+                    <Star key={i} className="h-5 w-5 text-yellow-400 fill-current" />
+                  ))}
+                </div>
+                <p className="text-gray-700 italic mb-6">"{testimonial.text}"</p>
+                <div className="flex items-center">
+                  <div className="bg-gray-300 w-12 h-12 rounded-full flex items-center justify-center mr-4">
+                    <span className="font-bold text-gray-700">{testimonial.name.split(' ').map(n => n[0]).join('')}</span>
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-gray-900">{testimonial.name}</h4>
+                    <p className="text-gray-600">Client fidèle</p>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="py-20 bg-gradient-to-r from-blue-600 to-indigo-700">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="text-white"
+            >
+              <h2 className="text-4xl font-bold mb-6">Contactez-nous</h2>
+              <p className="text-xl text-blue-100 mb-8">
+                Notre équipe est à votre disposition pour répondre à toutes vos questions et vous aider à planifier votre prochain voyage.
+              </p>
+              
+              <div className="space-y-6">
+                <div className="flex items-center">
+                  <Phone className="h-6 w-6 mr-4 text-blue-200" />
+                  <div>
+                    <p className="font-medium">Téléphone</p>
+                    <p className="text-blue-100">+212 522 123 456</p>
+                  </div>
+                </div>
+                <div className="flex items-center">
+                  <Mail className="h-6 w-6 mr-4 text-blue-200" />
+                  <div>
+                    <p className="font-medium">Email</p>
+                    <p className="text-blue-100">contact@bakhirafly.ma</p>
+                  </div>
+                </div>
+                <div className="flex items-center">
+                  <MapPinIcon className="h-6 w-6 mr-4 text-blue-200" />
+                  <div>
+                    <p className="font-medium">Adresse</p>
+                    <p className="text-blue-100">123 Avenue Mohammed V, Casablanca, Maroc</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex space-x-4 mt-8">
+                <a href="#" className="bg-white/20 p-3 rounded-full hover:bg-white/30 transition-colors">
+                  <Facebook className="h-5 w-5 text-white" />
+                </a>
+                <a href="#" className="bg-white/20 p-3 rounded-full hover:bg-white/30 transition-colors">
+                  <Twitter className="h-5 w-5 text-white" />
+                </a>
+                <a href="#" className="bg-white/20 p-3 rounded-full hover:bg-white/30 transition-colors">
+                  <Instagram className="h-5 w-5 text-white" />
+                </a>
+                <a href="#" className="bg-white/20 p-3 rounded-full hover:bg-white/30 transition-colors">
+                  <Linkedin className="h-5 w-5 text-white" />
+                </a>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="bg-white rounded-2xl shadow-xl p-8"
+            >
+              <form className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">Nom complet</label>
+                    <input
+                      type="text"
+                      id="name"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      placeholder="Votre nom"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                    <input
+                      type="email"
+                      id="email"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      placeholder="votre@email.com"
+                    />
+                  </div>
+                </div>
+                
+                <div>
+                  <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-1">Sujet</label>
+                  <select
+                    id="subject"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  >
+                    <option>Renseignements généraux</option>
+                    <option>Réservation</option>
+                    <option>Problème technique</option>
+                    <option>Autre</option>
+                  </select>
+                </div>
+                
+                <div>
+                  <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                  <textarea
+                    id="message"
+                    rows={4}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    placeholder="Votre message..."
+                  ></textarea>
+                </div>
+                
+                <button
+                  type="submit"
+                  className="w-full bg-blue-600 text-white py-3 px-6 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+                >
+                  Envoyer le message
+                </button>
+              </form>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div className="col-span-1 md:col-span-2">
+              <div className="flex items-center space-x-3 mb-4">
+                <div className="bg-blue-600 w-10 h-10 rounded-full flex items-center justify-center">
+                  <Plane className="h-6 w-6 text-white" />
+                </div>
+                <h3 className="text-2xl font-bold">BakhiraFly</h3>
+              </div>
+              <p className="text-gray-400 mb-6 max-w-md">
+                Votre partenaire de confiance pour des voyages exceptionnels. Nous vous offrons les meilleurs tarifs, un service client exceptionnel et une expérience de voyage inoubliable.
+              </p>
+              <div className="flex space-x-4">
+                <a href="#" className="text-gray-400 hover:text-white">
+                  <Facebook className="h-5 w-5" />
+                </a>
+                <a href="#" className="text-gray-400 hover:text-white">
+                  <Twitter className="h-5 w-5" />
+                </a>
+                <a href="#" className="text-gray-400 hover:text-white">
+                  <Instagram className="h-5 w-5" />
+                </a>
+                <a href="#" className="text-gray-400 hover:text-white">
+                  <Linkedin className="h-5 w-5" />
+                </a>
+              </div>
+            </div>
+            
+            <div>
+              <h4 className="text-lg font-semibold mb-4">Liens Rapides</h4>
+              <ul className="space-y-2 text-gray-400">
+                <li><a href="#home" className="hover:text-white transition-colors">Accueil</a></li>
+                <li><a href="#destinations" className="hover:text-white transition-colors">Destinations</a></li>
+                <li><a href="#services" className="hover:text-white transition-colors">Services</a></li>
+                <li><a href="#testimonials" className="hover:text-white transition-colors">Avis</a></li>
+                <li><a href="#contact" className="hover:text-white transition-colors">Contact</a></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="text-lg font-semibold mb-4">Contact</h4>
+              <ul className="space-y-2 text-gray-400">
+                <li className="flex items-start">
+                  <MapPinIcosn className="h-5 w-5 mr-2 mt-1 flex-shrink-0" />
+                  <span>123 Avenue Mohammed V, Casablanca</span>
+                </li>
+                <li className="flex items-center">
+                  <Phone className="h-5 w-5 mr-2 flex-shrink-0" />
+                  <span>+212 522 123 456</span>
+                </li>
+                <li className="flex items-center">
+                  <Mail className="h-5 w-5 mr-2 flex-shrink-0" />
+                  <span>contact@bakhirafly.ma</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          
+          <div className="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+            <p>&copy; 2025 BakhiraFly. Tous droits réservés. Agence de voyages agréée par l'Office National Marocain du Tourisme.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
